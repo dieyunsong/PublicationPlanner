@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "title": "Northwestern Publication Planner",
+    "version": "1.0.0",
+    "note": "All user-visible content, routing options, resources, and the compliance/cost rule tables live in this file so library staff can update them without code changes. Placeholder Northwestern URLs should be replaced with the exact pages the library prefers."
+  },
+
+  "strings": {
+    "appName": "Northwestern Publication Planner",
+    "back": "Back",
+    "continue": "Continue",
+    "startOver": "Start over",
+    "startOverConfirm": "Click again to confirm start over",
+    "savePrint": "Save / print summary",
+    "copy": "Copy to clipboard",
+    "copied": "Copied!",
+    "print": "Print / Save as PDF",
+    "stepOf": "Step {x} of about {y}",
+    "whereToFind": "Where to find this information",
+    "resourcesTitle": "Helpful resources",
+    "optional": "(optional)",
+    "selectHint": "Select an option to continue.",
+    "computedDisclaimer": "These are likely pathways based on what you reported — not a compliance or legal determination. Confirm anything important with the library.",
+    "summaryDisclaimer": "This summary is advisory. It reflects what you reported about the journal and your funding; it is not a compliance ruling and does not recommend a specific journal. Policies change — confirm details with Northwestern Libraries.",
+    "summaryNoData": "You haven't answered any questions yet, so there's nothing to summarize.",
+    "configError": "The planner's configuration could not be loaded or is invalid. Please contact the library to report this.",
+    "printOnlySummary": "The summary becomes printable once you reach the end of your path.",
+    "privacyNote": "Answers stay in your browser — nothing is sent to a server."
+  },
+
+  "labels": {
+    "funding.supported": { "yes": "Yes", "no": "No", "not_sure": "Not sure" },
+    "funding.funder": {
+      "nih": "NIH (National Institutes of Health)",
+      "nsf": "NSF (National Science Foundation)",
+      "other_federal": "Other U.S. federal agency",
+      "foundation": "Foundation or charity",
+      "industry": "Industry",
+      "multiple": "Multiple funders",
+      "other": "Other",
+      "not_sure": "Not sure"
+    },
+    "journal.model": {
+      "subscription": "Subscription",
+      "hybrid": "Hybrid (subscription with an open-access option)",
+      "oa": "Fully Open Access",
+      "not_sure": "Not sure"
+    },
+    "policy.charges": {
+      "no_charge": "No publication charge",
+      "apc_oa_only": "APC required only for open access",
+      "apc_required": "APC required for publication",
+      "varies": "Publication charges vary",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "policy.aamSharing": {
+      "immediate_permitted": "Immediate sharing permitted",
+      "immediate_conditions": "Immediate sharing permitted under conditions",
+      "after_embargo": "Sharing permitted only after an embargo",
+      "requires_oa_apc": "Sharing requires the OA option or an APC",
+      "not_permitted": "Sharing not permitted",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "policy.embargo": {
+      "none": "No embargo",
+      "none_federal": "No embargo for federally funded research",
+      "six_months": "6-month embargo",
+      "twelve_months": "12-month embargo",
+      "twelve_months_subscription": "12-month embargo for subscription articles or when no APC is paid",
+      "varies": "Varies by funding source or repository",
+      "other": "Other",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "policy.repositories": {
+      "institutional": "Institutional repository",
+      "subject": "Subject repository",
+      "funder_designated": "Funder-designated repository",
+      "personal_website": "Personal website",
+      "other": "Other",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "policy.publisherDeposit": {
+      "deposits_pmc": "Publisher deposits into PubMed Central (PMC)",
+      "deposits_other": "Publisher deposits into another repository",
+      "author_responsible": "Author is responsible for deposit",
+      "depends": "Depends on funding source or publication type",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "agreement.included": {
+      "yes": "Included in a Northwestern agreement",
+      "no": "Not included",
+      "unsure": "Couldn't determine"
+    },
+    "agreement.coverage": {
+      "fully_covered": "APC fully covered",
+      "partially_covered": "APC partially covered",
+      "depends_article_type": "Depends on article type",
+      "depends_author": "Depends on corresponding-author eligibility",
+      "other_conditions": "Other conditions apply",
+      "couldnt_determine": "Couldn't determine"
+    },
+    "agreement.correspondingAuthor": {
+      "nu_required": "Northwestern corresponding author required",
+      "other_eligibility": "Other eligibility requirements listed",
+      "none_mentioned": "No requirements mentioned",
+      "couldnt_determine": "Couldn't determine"
+    }
+  },
+
+  "resources": {
+    "jane": { "label": "JANE — Journal/Author Name Estimator", "url": "https://jane.biosemantics.org/" },
+    "elsevier_finder": { "label": "Elsevier Journal Finder", "url": "https://journalfinder.elsevier.com/" },
+    "springer_suggester": { "label": "Springer Journal Suggester", "url": "https://journalsuggester.springer.com/" },
+    "wiley_finder": { "label": "Wiley Journal Finder", "url": "https://journalfinder.wiley.com/" },
+    "doaj": { "label": "Directory of Open Access Journals (DOAJ)", "url": "https://doaj.org/" },
+    "jcr": { "label": "Journal Citation Reports", "url": "https://jcr.clarivate.com/" },
+    "scimago": { "label": "SCImago Journal Rank", "url": "https://www.scimagojr.com/" },
+    "think_check_submit": { "label": "Think. Check. Submit.", "url": "https://thinkchecksubmit.org/" },
+    "retraction_watch": { "label": "Retraction Watch", "url": "https://retractionwatch.com/" },
+    "open_policy_finder": { "label": "Open Policy Finder (formerly Sherpa Romeo) — journal open-access policies", "url": "https://openpolicyfinder.jisc.ac.uk/" },
+    "nu_library": { "label": "Northwestern University Libraries", "url": "https://www.library.northwestern.edu/" },
+    "nu_guides": { "label": "Northwestern Libraries research guides (journal selection and metrics)", "url": "https://libguides.northwestern.edu/" },
+    "nu_agreements": { "label": "Northwestern Publishing Agreement lookup (library open-access agreements)", "url": "https://www.library.northwestern.edu/" },
+    "nih_policy": { "label": "NIH Public Access Policy", "url": "https://sharing.nih.gov/public-access-policy" },
+    "nihms": { "label": "NIH Manuscript Submission system (NIHMS)", "url": "https://www.nihms.nih.gov/" },
+    "nsf_par": { "label": "NSF Public Access Repository (NSF-PAR)", "url": "https://par.nsf.gov/" },
+    "library_contact": { "label": "Ask a Librarian — Northwestern Libraries", "url": "https://www.library.northwestern.edu/" }
+  },
+
+  "steps": {
+    "start": {
+      "id": "start",
+      "module": "Start",
+      "type": "single",
+      "field": "entryPoint",
+      "prompt": "What would you like help with today?",
+      "help": "Answer one question at a time and you'll get a personalized publication planning summary you can print or save.",
+      "options": [
+        { "value": "1", "label": "Choose a journal for my manuscript", "description": "Explore discovery tools and journal-selection considerations." },
+        { "value": "2", "label": "Comply with my funder's public-access policy", "description": "Check whether your chosen journal supports your funder's requirements.", "set": { "plan.compliance": true } },
+        { "value": "3", "label": "Understand and cover publication costs", "description": "See what it may cost and whether Northwestern agreements can help.", "set": { "plan.cost": true } }
+      ],
+      "next": { "byValue": { "1": "A1", "2": "C1", "3": "D1" } }
+    },
+
+    "A1": {
+      "id": "A1",
+      "module": "A",
+      "type": "single",
+      "field": "misc.discovery",
+      "prompt": "How would you like to identify potential journals?",
+      "help": "These tools can help you build a list of candidates. This planner never recommends a specific journal.",
+      "options": [
+        { "value": "title_abstract", "label": "Find journals using my manuscript title or abstract", "resources": ["jane", "elsevier_finder", "springer_suggester", "wiley_finder"] },
+        { "value": "subject", "label": "Browse journals in my subject area", "resources": ["doaj", "scimago", "nu_guides"] },
+        { "value": "compare", "label": "Compare journals I'm already considering", "resources": ["jcr", "scimago", "think_check_submit"] }
+      ],
+      "next": "A2"
+    },
+
+    "A2": {
+      "id": "A2",
+      "module": "A",
+      "type": "single",
+      "field": "misc.identified",
+      "prompt": "Have you identified one or more journals?",
+      "options": [
+        { "value": "yes", "label": "Yes — I have a journal in mind" },
+        { "value": "no", "label": "No — I'd like more guidance" }
+      ],
+      "next": { "byValue": { "yes": "D1", "no": "B" } }
+    },
+
+    "B": {
+      "id": "B",
+      "module": "B",
+      "type": "single",
+      "field": "misc.topic",
+      "prompt": "What would you like help with?",
+      "options": [
+        { "value": "quality", "label": "Journal quality and impact", "resources": ["jcr", "scimago", "nu_guides"] },
+        { "value": "reputation", "label": "Journal reputation", "resources": ["think_check_submit", "retraction_watch", "nu_guides"] },
+        { "value": "compliance", "label": "Public-access compliance", "set": { "plan.compliance": true } },
+        { "value": "costs", "label": "Publication costs", "set": { "plan.cost": true } },
+        { "value": "agreements", "label": "Northwestern publishing agreements", "set": { "plan.cost": true } },
+        { "value": "sharing", "label": "Sharing accepted manuscripts", "set": { "plan.compliance": true } }
+      ],
+      "next": { "byValue": { "quality": "A2", "reputation": "A2", "compliance": "C1", "costs": "D1", "agreements": "D1", "sharing": "C1" } }
+    },
+
+    "C1": {
+      "id": "C1",
+      "module": "C",
+      "type": "single",
+      "field": "funding.supported",
+      "prompt": "Was this work supported by research funding?",
+      "help": "Funder public-access policies usually apply when the work being published was supported by a grant or award.",
+      "options": [
+        { "value": "yes", "label": "Yes" },
+        { "value": "no", "label": "No" },
+        { "value": "not_sure", "label": "Not sure" }
+      ],
+      "next": { "byValue": { "yes": "C2", "no": "fn:afterC", "not_sure": "fn:afterC" } }
+    },
+
+    "C2": {
+      "id": "C2",
+      "module": "C",
+      "type": "single",
+      "field": "funding.funder",
+      "prompt": "Who funded the work?",
+      "help": "If several funders supported the work, choose \"Multiple funders\" — each funder's policy may apply.",
+      "options": [
+        { "value": "nih", "label": "NIH (National Institutes of Health)" },
+        { "value": "nsf", "label": "NSF (National Science Foundation)" },
+        { "value": "other_federal", "label": "Other U.S. federal agency" },
+        { "value": "foundation", "label": "Foundation or charity" },
+        { "value": "industry", "label": "Industry" },
+        { "value": "multiple", "label": "Multiple funders" },
+        { "value": "other", "label": "Other" },
+        { "value": "not_sure", "label": "Not sure" }
+      ],
+      "next": "fn:afterC"
+    },
+
+    "D1": {
+      "id": "D1",
+      "module": "D",
+      "type": "form",
+      "prompt": "Tell us about the journal you're considering",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "The journal's homepage or \"About\" page",
+          "\"For authors\" or \"Author guidelines\" sections",
+          "The publisher's journal list"
+        ]
+      },
+      "fields": [
+        { "path": "journal.title", "label": "Journal title", "kind": "text", "required": true, "placeholder": "e.g., Journal of Example Studies" },
+        { "path": "journal.issn", "label": "ISSN", "kind": "text", "required": false, "placeholder": "e.g., 1234-5678" },
+        { "path": "journal.publisher", "label": "Publisher name", "kind": "text", "required": true, "placeholder": "e.g., Example Press" },
+        {
+          "path": "journal.model", "label": "Publishing model", "kind": "select", "required": true,
+          "options": [
+            { "value": "subscription", "label": "Subscription" },
+            { "value": "hybrid", "label": "Hybrid (subscription with an open-access option)" },
+            { "value": "oa", "label": "Fully Open Access" },
+            { "value": "not_sure", "label": "Not sure" }
+          ]
+        }
+      ],
+      "next": "D2"
+    },
+
+    "D2": {
+      "id": "D2",
+      "module": "D",
+      "type": "single",
+      "field": "policy.charges",
+      "prompt": "What did you find about publication charges?",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "\"Article processing charges\" or \"APCs\"",
+          "\"Publication fees\" or \"page charges\"",
+          "\"Open access options\" in the author guidelines"
+        ]
+      },
+      "options": [
+        { "value": "no_charge", "label": "No publication charge" },
+        { "value": "apc_oa_only", "label": "An APC is required only for open access" },
+        { "value": "apc_required", "label": "An APC is required for publication" },
+        { "value": "varies", "label": "Publication charges vary" },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "D3"
+    },
+
+    "D3": {
+      "id": "D3",
+      "module": "D",
+      "type": "single",
+      "field": "policy.aamSharing",
+      "prompt": "What does the journal allow for sharing your accepted manuscript?",
+      "help": "The accepted author manuscript (AAM) is your peer-reviewed, accepted version before publisher typesetting.",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "\"Self-archiving\" or \"sharing\" policy pages",
+          "\"Green open access\" sections",
+          "Look up the journal in the Open Policy Finder (formerly Sherpa Romeo)"
+        ]
+      },
+      "options": [
+        { "value": "immediate_permitted", "label": "Immediate sharing is permitted" },
+        { "value": "immediate_conditions", "label": "Immediate sharing is permitted under conditions" },
+        { "value": "after_embargo", "label": "Sharing is permitted only after an embargo" },
+        { "value": "requires_oa_apc", "label": "Sharing requires the OA option or paying an APC" },
+        { "value": "not_permitted", "label": "Sharing is not permitted" },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "D4"
+    },
+
+    "D4": {
+      "id": "D4",
+      "module": "D",
+      "type": "single",
+      "field": "policy.embargo",
+      "prompt": "What embargo applies to sharing the accepted manuscript?",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "\"Embargo periods\" in the self-archiving or sharing policy",
+          "Funder-specific terms in the author guidelines"
+        ]
+      },
+      "options": [
+        { "value": "none", "label": "No embargo" },
+        { "value": "none_federal", "label": "No embargo for federally funded research" },
+        { "value": "six_months", "label": "6-month embargo" },
+        { "value": "twelve_months", "label": "12-month embargo" },
+        { "value": "twelve_months_subscription", "label": "12-month embargo for subscription articles or when no APC is paid" },
+        { "value": "varies", "label": "Varies by funding source or repository" },
+        { "value": "other", "label": "Other", "freeText": { "path": "policy.embargoOther", "label": "Describe the embargo terms" } },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "D5"
+    },
+
+    "D5": {
+      "id": "D5",
+      "module": "D",
+      "type": "multi",
+      "field": "policy.repositories",
+      "prompt": "Where does the publisher permit the accepted manuscript to be shared?",
+      "help": "Select all that apply.",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "\"Where you can share\" or \"permitted repositories\" lists",
+          "Repository names in the self-archiving policy"
+        ]
+      },
+      "options": [
+        { "value": "institutional", "label": "Institutional repository" },
+        { "value": "subject", "label": "Subject repository" },
+        { "value": "funder_designated", "label": "Funder-designated repository" },
+        { "value": "personal_website", "label": "Personal website" },
+        { "value": "other", "label": "Other", "freeText": { "path": "policy.repositoriesOther", "label": "Which repository or platform?" } },
+        { "value": "couldnt_determine", "label": "I couldn't determine this", "exclusive": true }
+      ],
+      "next": "D6"
+    },
+
+    "D6": {
+      "id": "D6",
+      "module": "D",
+      "type": "single",
+      "field": "policy.publisherDeposit",
+      "prompt": "Who deposits the article into a public-access repository?",
+      "hint": {
+        "title": "Where to find this information",
+        "items": [
+          "\"Funder policies\" or \"compliance\" pages on the publisher site",
+          "Mentions of \"PubMed Central\" or \"PMC deposit\"",
+          "Statements about author responsibilities after acceptance"
+        ]
+      },
+      "options": [
+        { "value": "deposits_pmc", "label": "The publisher deposits into PubMed Central (PMC)" },
+        { "value": "deposits_other", "label": "The publisher deposits into another repository" },
+        { "value": "author_responsible", "label": "The author is responsible for deposit" },
+        { "value": "depends", "label": "It depends on funding source or publication type" },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "fn:afterD"
+    },
+
+    "addons": {
+      "id": "addons",
+      "module": "Start",
+      "type": "multi",
+      "field": "addons",
+      "prompt": "Would you like to check anything else for this journal?",
+      "help": "Select all that apply.",
+      "options": [
+        { "value": "compliance", "label": "Check my funder's public-access compliance", "set": { "plan.compliance": true } },
+        { "value": "cost", "label": "Understand publication costs and cost-saving options", "set": { "plan.cost": true } },
+        { "value": "none", "label": "No — take me to my summary", "exclusive": true }
+      ],
+      "next": "fn:afterAddons"
+    },
+
+    "E": {
+      "id": "E",
+      "module": "E",
+      "type": "computed",
+      "rulesKind": "compliance",
+      "prompt": "Your likely compliance pathway",
+      "help": "Based on what you reported about your funding and the journal's policies.",
+      "next": "fn:afterE"
+    },
+
+    "F1": {
+      "id": "F1",
+      "module": "F",
+      "type": "single",
+      "field": "agreement.included",
+      "prompt": "Is this journal included in a Northwestern publishing agreement?",
+      "help": "Northwestern Libraries maintains agreements with some publishers that reduce or cover open-access charges. Look up your journal, then report what you found.",
+      "resources": ["nu_agreements"],
+      "options": [
+        { "value": "yes", "label": "Yes — it's included in an agreement" },
+        { "value": "no", "label": "No — it's not included" },
+        { "value": "unsure", "label": "I couldn't determine this" }
+      ],
+      "next": { "byValue": { "yes": "F2a", "no": "F3", "unsure": "F3" } }
+    },
+
+    "F2a": {
+      "id": "F2a",
+      "module": "F",
+      "type": "single",
+      "field": "agreement.coverage",
+      "prompt": "What does the agreement say about APC coverage?",
+      "options": [
+        { "value": "fully_covered", "label": "The APC is fully covered" },
+        { "value": "partially_covered", "label": "The APC is partially covered" },
+        { "value": "depends_article_type", "label": "Coverage depends on article type" },
+        { "value": "depends_author", "label": "Coverage depends on corresponding-author eligibility" },
+        { "value": "other_conditions", "label": "Other conditions apply" },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "F2b"
+    },
+
+    "F2b": {
+      "id": "F2b",
+      "module": "F",
+      "type": "single",
+      "field": "agreement.correspondingAuthor",
+      "prompt": "Does the agreement mention corresponding-author requirements?",
+      "options": [
+        { "value": "nu_required", "label": "Yes — a Northwestern corresponding author is required" },
+        { "value": "other_eligibility", "label": "Other eligibility requirements are listed" },
+        { "value": "none_mentioned", "label": "No requirements are mentioned" },
+        { "value": "couldnt_determine", "label": "I couldn't determine this" }
+      ],
+      "next": "F3"
+    },
+
+    "F3": {
+      "id": "F3",
+      "module": "F",
+      "type": "computed",
+      "rulesKind": "cost",
+      "prompt": "Your publication cost summary",
+      "help": "Based on what you reported about charges and Northwestern agreements.",
+      "next": "G"
+    },
+
+    "G": {
+      "id": "G",
+      "module": "G",
+      "type": "summary",
+      "prompt": "Your Publication Planning Summary"
+    }
+  },
+
+  "rules": {
+    "compliance": [
+      { "id": "no_funding", "priority": 5, "when": { "field": "funding.supported", "in": ["no"] }, "outputs": ["no_funder_requirement"] },
+      { "id": "unsure_funding", "priority": 6, "when": { "field": "funding.supported", "in": ["not_sure"] }, "outputs": ["confirm_funding", "contact_library"] },
+      { "id": "nih_publisher_deposit", "priority": 10, "when": { "all": [ { "field": "funding.funder", "in": ["nih"] }, { "field": "policy.publisherDeposit", "in": ["deposits_pmc"] } ] }, "outputs": ["pub_deposit_satisfies", "deposit_pmc"] },
+      { "id": "federal_author_deposit", "priority": 20, "when": { "all": [ { "field": "funding.funder", "in": ["nih", "other_federal"] }, { "field": "policy.publisherDeposit", "in": ["author_responsible"] } ] }, "outputs": ["author_deposit_required", "deposit_nihms"] },
+      { "id": "nsf_foundation_author_deposit", "priority": 21, "when": { "all": [ { "field": "funding.funder", "in": ["nsf", "foundation"] }, { "field": "policy.publisherDeposit", "in": ["author_responsible"] } ] }, "outputs": ["author_deposit_required", "check_funder_repository"] },
+      { "id": "immediate_aam", "priority": 30, "when": { "all": [ { "field": "funding.funder", "in": ["nih", "nsf", "other_federal", "foundation"] }, { "field": "policy.aamSharing", "in": ["immediate_permitted", "immediate_conditions"] } ] }, "outputs": ["immediate_aam_may_satisfy"] },
+      { "id": "hard_pathway", "priority": 40, "when": { "all": [ { "field": "funding.funder", "in": ["nih", "nsf", "other_federal"] }, { "field": "policy.aamSharing", "in": ["after_embargo", "not_permitted"] } ] }, "outputs": ["no_straightforward_pathway", "contact_library"] },
+      { "id": "multiple_funders", "priority": 45, "when": { "field": "funding.funder", "in": ["multiple"] }, "outputs": ["multiple_funders", "contact_library"] },
+      { "id": "nonmandate_funders", "priority": 48, "when": { "field": "funding.funder", "in": ["industry", "other"] }, "outputs": ["check_grant_terms"] },
+      { "id": "undetermined_details", "priority": 50, "when": { "all": [ { "field": "funding.supported", "in": ["yes"] }, { "any": [ { "field": "policy.aamSharing", "in": ["couldnt_determine"] }, { "field": "policy.embargo", "in": ["couldnt_determine"] }, { "field": "policy.publisherDeposit", "in": ["couldnt_determine"] }, { "field": "funding.funder", "in": ["not_sure"] } ] } ] }, "outputs": ["additional_action_required", "contact_library"] }
+    ],
+    "cost": [
+      { "id": "apc_flag", "priority": 1, "when": { "field": "policy.charges", "in": ["apc_required", "apc_oa_only"] }, "outputs": ["apc_applies"] },
+      { "id": "no_charge", "priority": 2, "when": { "field": "policy.charges", "in": ["no_charge"] }, "outputs": ["no_apc_identified"] },
+      { "id": "charges_vary", "priority": 3, "when": { "field": "policy.charges", "in": ["varies"] }, "outputs": ["charges_vary"] },
+      { "id": "charges_unknown", "priority": 4, "when": { "field": "policy.charges", "in": ["couldnt_determine"] }, "outputs": ["charges_unknown"] },
+      { "id": "in_agreement", "priority": 10, "when": { "field": "agreement.included", "in": ["yes"] }, "outputs": ["covered_by_agreement"] },
+      { "id": "fully_covered", "priority": 11, "when": { "all": [ { "field": "agreement.included", "in": ["yes"] }, { "field": "agreement.coverage", "in": ["fully_covered"] } ] }, "outputs": ["apc_fully_covered", "confirm_eligibility"] },
+      { "id": "partially_covered", "priority": 12, "when": { "all": [ { "field": "agreement.included", "in": ["yes"] }, { "field": "agreement.coverage", "in": ["partially_covered"] } ] }, "outputs": ["apc_partially_covered", "confirm_eligibility"] },
+      { "id": "corresponding_author", "priority": 20, "when": { "any": [ { "field": "agreement.correspondingAuthor", "in": ["nu_required"] }, { "field": "agreement.coverage", "in": ["depends_author"] } ] }, "outputs": ["corresponding_author_requirements", "confirm_eligibility"] },
+      { "id": "aam_no_apc_pathway", "priority": 30, "when": { "all": [ { "field": "policy.charges", "in": ["apc_required", "apc_oa_only"] }, { "field": "agreement.included", "in": ["no"] }, { "field": "policy.aamSharing", "in": ["immediate_permitted", "immediate_conditions"] } ] }, "outputs": ["no_apc_pathway_via_aam"] },
+      { "id": "no_institutional_saving", "priority": 40, "when": { "all": [ { "field": "policy.charges", "in": ["apc_required", "apc_oa_only", "varies"] }, { "field": "agreement.included", "in": ["no"] } ] }, "outputs": ["no_institutional_saving"] },
+      { "id": "agreement_unsure", "priority": 45, "when": { "field": "agreement.included", "in": ["unsure"] }, "outputs": ["confirm_agreement"] },
+      { "id": "library_before_invoice", "priority": 90, "when": { "field": "policy.charges", "in": ["apc_required", "apc_oa_only", "varies", "couldnt_determine"] }, "outputs": ["contact_library_before_paying"] }
+    ]
+  },
+
+  "outputs": {
+    "compliance": {
+      "no_funder_requirement": "You reported no research funding, so no funder public-access requirement appears to apply. Journal or institutional policies may still apply.",
+      "confirm_funding": "You weren't sure about funding. Confirm whether a funder public-access policy applies before you submit.",
+      "pub_deposit_satisfies": "The publisher's deposit practice appears to satisfy your funder's public-access requirement.",
+      "deposit_pmc": "Your article appears headed to PubMed Central (PMC). Confirm the deposit actually occurs after publication.",
+      "author_deposit_required": "Author deposit appears to be required — the publisher does not deposit on your behalf.",
+      "deposit_nihms": "For NIH-funded work, deposit the accepted manuscript through the NIH Manuscript Submission system (NIHMS) so it appears in PMC.",
+      "check_funder_repository": "Check your funder's designated repository and its deposit instructions.",
+      "immediate_aam_may_satisfy": "Immediate sharing of your accepted manuscript may satisfy your funder's public-access requirement.",
+      "no_straightforward_pathway": "The journal's policies may not support a straightforward compliance pathway for your funder.",
+      "additional_action_required": "Additional author action appears to be required — some policy details couldn't be determined.",
+      "multiple_funders": "With multiple funders, each funder's policy may apply. The library can help you map the requirements.",
+      "check_grant_terms": "Your funder may not have a formal public-access mandate — check your award terms or ask the library.",
+      "contact_library": "Contact the Northwestern Libraries scholarly-communications team to discuss your options."
+    },
+    "cost": {
+      "apc_applies": "An article processing charge (APC) appears to apply.",
+      "no_apc_identified": "No publication charge was identified for this journal.",
+      "charges_vary": "Publication charges appear to vary — confirm the amount for your article type.",
+      "charges_unknown": "Charges couldn't be determined. Check the journal's author guidelines or ask the library.",
+      "covered_by_agreement": "This journal appears to be covered by a Northwestern publishing agreement.",
+      "apc_fully_covered": "The APC may be fully covered under the Northwestern agreement.",
+      "apc_partially_covered": "The APC may be partially covered under the Northwestern agreement.",
+      "corresponding_author_requirements": "Corresponding-author requirements appear to apply — coverage may depend on a Northwestern corresponding author.",
+      "confirm_eligibility": "Confirm your eligibility before agreeing to any charges.",
+      "no_apc_pathway_via_aam": "A no-APC public-access pathway may be available by sharing your accepted manuscript.",
+      "no_institutional_saving": "No institutional cost-saving option was identified for this journal.",
+      "confirm_agreement": "You couldn't determine agreement coverage — the library can confirm whether this journal is included.",
+      "contact_library_before_paying": "Contact the library before paying any invoice."
+    }
+  },
+
+  "nextSteps": [
+    { "text": "Confirm the journal's current author guidelines — policies change.", "when": { "field": "journal.title", "set": true } },
+    { "text": "Save a copy of your accepted manuscript (the peer-reviewed version, before typesetting) — you may need it for deposit.", "when": { "field": "plan.compliance", "in": [true] } },
+    { "text": "Confirm who is responsible for the PMC deposit before you sign the publication agreement.", "when": { "field": "funding.funder", "in": ["nih", "other_federal"] } },
+    { "text": "Check Northwestern agreement eligibility before agreeing to an APC.", "when": { "field": "plan.cost", "in": [true] } },
+    { "text": "Contact Northwestern Libraries if any policy language is unclear." }
+  ],
+
+  "summaryResources": [
+    { "label": "Open Policy Finder — journal open-access policies", "url": "https://openpolicyfinder.jisc.ac.uk/", "when": { "field": "plan.compliance", "in": [true] } },
+    { "label": "Northwestern Publishing Agreement lookup", "url": "https://www.library.northwestern.edu/", "when": { "field": "plan.cost", "in": [true] } },
+    { "label": "NIH Public Access Policy", "url": "https://sharing.nih.gov/public-access-policy", "when": { "field": "funding.funder", "in": ["nih"] } },
+    { "label": "NIH Manuscript Submission system (NIHMS)", "url": "https://www.nihms.nih.gov/", "when": { "field": "funding.funder", "in": ["nih"] } },
+    { "label": "NSF Public Access Repository (NSF-PAR)", "url": "https://par.nsf.gov/", "when": { "field": "funding.funder", "in": ["nsf"] } },
+    { "label": "Ask a Librarian — Northwestern Libraries", "url": "https://www.library.northwestern.edu/" }
+  ]
+}
